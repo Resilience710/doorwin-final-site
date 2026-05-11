@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased text-gray-800 bg-white leading-relaxed overflow-x-hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .dark body,
+  html.dark body {
+    @apply bg-[#0B1120] text-gray-200;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+    line-height: 1.15;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(135deg, #FF6B2C, #3A86FF);
+  }
+}
+
+/* ── Dark mode overrides ── */
+.dark {
+  --bg-primary: #0B1120;
+  --bg-card: #131C31;
+  --bg-card-hover: #1A2540;
+  --border-color: rgba(255,255,255,0.06);
+}
+.dark .bg-white { background-color: #0B1120; }
+.dark .bg-gray-50, .dark .bg-\[\\#F0F4FF\] { background-color: #131C31; }
+.dark .bg-cream { background-color: #0F1829; }
+.dark .border-gray-100, .dark .border-gray-200 { border-color: rgba(255,255,255,0.08); }
+.dark .text-navy { color: #F1F5F9; }
+.dark .text-gray-800 { color: #E2E8F0; }
+.dark .text-gray-700 { color: #CBD5E1; }
+.dark .text-gray-600 { color: #94A3B8; }
+.dark .text-gray-500 { color: #64748B; }
+.dark .text-gray-400 { color: #475569; }
+
+/* Dark navbar */
+.dark nav.fixed { background: rgba(11,17,32,0.85); }
+.dark nav .shadow-\[0_2px_20px_rgba\(0\,0\,0\,0\.06\)\] {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+/* Dark cards */
+.dark .feature-card,
+.dark .bg-white.rounded-\[16px\] { background: #131C31; }
+
+/* Dark hero */
+.dark .bg-gradient-to-br.from-cream { background: linear-gradient(160deg, #0F1829, #0B1120, #0D1525); }
+
+/* Dark WhyDoorwin */
+.dark .bg-\[\\#F0F4FF\] { background-color: #0F1829; }
+.dark section.py-\[80px\].bg-\[\\#F0F4FF\] { background-color: #0F1829; }
+
+/* ── Page transition (fast) ── */
+main {
+  animation: pageIn 0.2s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Scroll reveal animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale.revealed { opacity: 1; transform: scale(1); }
+
+.stagger-children > * { transition-delay: calc(var(--i, 0) * 80ms); }
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+/* Phone float - mobile override */
+@media (max-width: 768px) {
+  .animate-float-phone {
+    animation: float-phone-mobile 6s ease-in-out infinite !important;
+    transform: none !important;
+  }
+  @keyframes float-phone-mobile {
+    0%, 100% { transform: perspective(1000px) rotateY(0) rotateX(0) translateY(0); }
+    50% { transform: perspective(1000px) rotateY(0) rotateX(0) translateY(-8px); }
+  }
+}
+
+/* CTA pattern overlay */
+.cta-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}

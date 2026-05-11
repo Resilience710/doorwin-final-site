@@ -1,0 +1,51 @@
+{
+  "name": "doorwin-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "google:oauth": "node scripts/generate-google-oauth-token.cjs",
+    "google:oauth:exchange": "node scripts/exchange-google-oauth-code.cjs"
+  },
+  "dependencies": {
+    "@google-analytics/data": "^5.2.1",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^14.2.35",
+    "@supabase/supabase-js": "^2.103.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.3.1",
+    "@types/react-datepicker": "^6.2.0",
+    "@types/react-simple-maps": "^3.0.6",
+    "adm-zip": "^0.5.17",
+    "date-fns": "^4.1.0",
+    "exceljs": "^4.4.0",
+    "framer-motion": "^11.0.0",
+    "googleapis": "^171.4.0",
+    "gray-matter": "^4.0.3",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.469.0",
+    "next": "^14.2.35",
+    "next-intl": "^3.26.0",
+    "node-cache": "^5.1.2",
+    "react": "^18.3.1",
+    "react-datepicker": "^7.6.0",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.4.1",
+    "react-simple-maps": "^3.0.0",
+    "recharts": "^2.13.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.7.0"
+  }
+}

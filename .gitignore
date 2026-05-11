@@ -1,0 +1,43 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/_deploy/
+
+# misc
+.DS_Store
+*.pem
+
+# analytics cache
+/.cache/
+
+# debug
+npm-debug.log*
+*.log
+*.err.log
+
+# local tooling temp
+/.codex-tmp/
+
+# env files
+.env*.local
+
+# service account keys
+/secrets/
+*-key.json
+*.p8
+
+# collected data (subscribers, contacts)
+/data/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
